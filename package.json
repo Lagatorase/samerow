@@ -1,0 +1,25 @@
+{
+  "name": "samerow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One link for your concert group: pick a night, agree on seats and survive the ticket queue together",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/get_models.mjs",
+    "build": "vite build",
+    "dev": "vite build && node node_modules/wrangler/bin/wrangler.js dev --config wrangler.dev.jsonc",
+    "test": "node --test \"tests/*.test.js\"",
+    "deploy": "vite build && node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^6.0.2",
+    "@fontsource/familjen-grotesk": "^6.0.2",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "node": "^22.24.0",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

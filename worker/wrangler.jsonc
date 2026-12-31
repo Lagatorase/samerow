@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "samerow-rooms",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  // only reachable through the website
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "ratelimits": [
+    { "name": "NEW_LIMIT", "namespace_id": "7101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "ACT_LIMIT", "namespace_id": "7102", "simple": { "limit": 240, "period": 60 } }
+  ]
+}

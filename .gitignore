@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env*
+CLAUDE.md
+.claude/
+public/models/*.onnx
+public/ort/
+notes/
+__pycache__/
