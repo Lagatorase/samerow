@@ -72,14 +72,14 @@ function shout(title, text) {
   }
 }
 
-let ws, wait = 1000, pong = 0, retry;
+let ws, wait = 1000, asked = false, retry;
 function connect() {
   if (missing || (ws && ws.readyState < 2)) return;
   clearTimeout(retry);
   const s = ws = new WebSocket(`${location.origin.replace("http", "ws")}/api/g/${id}/live`);
-  s.onopen = () => { wait = 1000; pong = Date.now(); $("#net").textContent = ""; };
+  s.onopen = () => { wait = 1000; asked = false; $("#net").textContent = ""; };
   s.onmessage = ({ data }) => {
-    pong = Date.now();
+    asked = false; // any message proves the line works
     if (data === "pong") return;
     const x = JSON.parse(data);
     if (x.deleted) gone(); else take(x.g);
@@ -92,12 +92,18 @@ function connect() {
     wait = Math.min(wait * 2, 15000);
   };
 }
-// a phone that slept can hold a dead line without noticing, so check it
-setInterval(() => { if (ws?.readyState !== 1) return; if (Date.now() - pong > 45000) { const s = ws; ws = null; s.close(); $("#net").textContent = "Reconnecting"; connect(); } else ws.send("ping"); }, 20000);
+// a phone that slept can hold a dead line without noticing. A question still unanswered at the next check means it's dead.
+// Counting seconds instead would go wrong in hidden tabs, where this only runs once a minute
+const ask = () => { asked = true; ws.send("ping"); };
+setInterval(() => {
+  if (ws?.readyState !== 1) return;
+  if (!asked) return ask();
+  const s = ws; ws = null; s.close(); $("#net").textContent = "Reconnecting"; connect();
+}, 20000);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || !id) return;
   clearInterval(flash); name();
-  if (ws?.readyState === 1) ws.send("ping"); else { wait = 1000; connect(); }
+  if (ws?.readyState === 1) { if (!asked) ask(); } else { wait = 1000; connect(); }
 });
 addEventListener("online", () => id && connect());
 

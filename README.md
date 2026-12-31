@@ -48,7 +48,7 @@ npm run dev
 npm test
 ```
 
-With `npm run dev` running, `node tests/rooms.mjs http://localhost:8787` plays a whole ticket day with four people, including two of them buying at the same moment.
+With `npm run dev` running, `node tests/rooms.mjs http://localhost:8787` plays a whole ticket day with four people, including two of them buying at the same moment. `tests/hidden.mjs` checks that the "stop buying" alert reaches a tab hidden behind another one (Windows, with Edge or Chrome).
 
 ## Credits
 
